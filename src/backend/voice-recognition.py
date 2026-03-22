@@ -3,17 +3,33 @@ import speech_recognition as sr
 r = sr.Recognizer()
 m = sr.Microphone()
 
-while True:
-    try:
-        with sr.Microphone() as mic:
-            r.adjust_for_ambient_noise(mic, duration=0.2)
-            print("Listening...")
-            audio = r.listen(mic)
+with m as source:
+    r.adjust_for_ambient_noise(source, duration=1)
 
-            text = r.recognize_google(audio)
-            text = text.lower()
-            print(f"You said: {text}")
+
+def recognize_command():
+    try:
+        with m as source:
+            print("Listening...")
+            audio = r.listen(source, timeout=5)  # wait max 5s for speech
+
+        text = r.recognize_google(audio)
+        return text.lower()
+
+    except sr.WaitTimeoutError:
+        print("The app didn't catch what you said (no speech detected)")
+        return None
 
     except sr.UnknownValueError:
-        r = sr.Recognizer()
-        continue
+        print("Could not understand audio")
+        return None
+
+    except sr.RequestError:
+        print("API unavailable")
+        return None
+
+
+command = recognize_command()
+
+if command:
+    print(f"You said: {command}")

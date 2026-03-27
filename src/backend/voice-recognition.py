@@ -17,7 +17,7 @@ def recognize_command():
         return text.lower()
 
     except sr.WaitTimeoutError:
-        print("The app didn't catch what you said (no speech detected)")
+        print("The app didn't catch what you said)")
         return None
 
     except sr.UnknownValueError:
@@ -28,8 +28,8 @@ def recognize_command():
         print("API unavailable")
         return None
 
+if "__main__" == __name__:
+    command = recognize_command()
 
-command = recognize_command()
-
-if command:
-    print(f"You said: {command}")
+    if command:
+        print(f"You said: {command}")

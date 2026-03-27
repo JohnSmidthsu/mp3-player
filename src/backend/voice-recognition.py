@@ -21,8 +21,8 @@ def recognize_command():
         return None
 
     except sr.UnknownValueError:
-        print("Could not understand audio")
-        return None
+        text = r.recognize_google(audio, language="vi-VN")
+        return text.lower()
 
     except sr.RequestError:
         print("API unavailable")

@@ -21,8 +21,12 @@ def recognize_command():
         return None
 
     except sr.UnknownValueError:
-        text = r.recognize_google(audio, language="vi-VN")
-        return text.lower()
+        try: 
+            text = r.recognize_google(audio, language="vi-VN")
+            return text.lower()
+        except:
+            print("Sorry, I couldn't understand that.")
+            return None
 
     except sr.RequestError:
         print("API unavailable")

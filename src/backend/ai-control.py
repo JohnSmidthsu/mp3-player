@@ -73,7 +73,7 @@ def analyze_song(song_path):
 
 
 if __name__ == "__main__":
-    test_path = r"mp3-player\src\backend\happier.mp3"  # put a real file here
+    test_path = "happier.mp3"  # put a real file here
 
     sections = analyze_song(test_path)
 
